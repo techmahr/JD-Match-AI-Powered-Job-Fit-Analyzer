@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "JD Match — Career Fit Analyzer",
+  "version": "1.0.0",
+  "description": "Analyzes job descriptions against your resume using Gemini AI. Know your fit before you apply.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "JD Match"
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.linkedin.com/jobs/*",
+        "https://www.naukri.com/*",
+        "https://www.indeed.com/*",
+        "https://www.glassdoor.com/*",
+        "https://www.glassdoor.in/*",
+        "https://instahyre.com/*",
+        "https://www.foundit.in/*",
+        "https://www.shine.com/*",
+        "https://internshala.com/*",
+        "https://wellfound.com/*",
+        "https://jobs.lever.co/*",
+        "https://boards.greenhouse.io/*",
+        "https://apply.workable.com/*",
+        "https://*.myworkdayjobs.com/*",
+        "https://careers.google.com/*",
+        "https://www.amazon.jobs/*"
+      ],
+      "js": ["src/content.js"],
+      "css": ["src/content.css"]
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

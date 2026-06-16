@@ -1,0 +1,230 @@
+/* JD Match floating widget styles */
+
+#jdmatch-widget {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 300px;
+  z-index: 2147483647;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 13px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.22), 0 2px 8px rgba(0,0,0,0.12);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.12);
+  animation: jdm-slide-in 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes jdm-slide-in {
+  from { transform: translateY(20px) scale(0.96); opacity: 0; }
+  to   { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.jdm-inner {
+  background: #0f1117;
+  color: #e8eaf0;
+}
+
+.jdm-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 14px 10px;
+  background: #1a1d27;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  user-select: none;
+}
+
+.jdm-logo {
+  font-size: 15px;
+}
+
+.jdm-title {
+  flex: 1;
+  font-weight: 700;
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  color: #c5c8d6;
+  text-transform: uppercase;
+}
+
+.jdm-close {
+  background: none;
+  border: none;
+  color: #6b7280;
+  font-size: 18px;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0 2px;
+  transition: color 0.15s;
+}
+.jdm-close:hover { color: #e5e7eb; }
+
+.jdm-body {
+  padding: 16px 14px;
+}
+
+.jdm-hint {
+  margin: 0 0 12px;
+  color: #9ca3af;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.jdm-analyze-btn {
+  width: 100%;
+  padding: 9px 0;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+  letter-spacing: 0.01em;
+}
+.jdm-analyze-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+.jdm-analyze-btn:active { transform: translateY(0); }
+
+/* Result area */
+.jdm-result {
+  padding: 14px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.jdm-loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #9ca3af;
+  font-size: 12px;
+  padding: 6px 0;
+}
+
+.jdm-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #2d3047;
+  border-top-color: #6366f1;
+  border-radius: 50%;
+  animation: jdm-spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes jdm-spin {
+  to { transform: rotate(360deg); }
+}
+
+.jdm-score-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.jdm-score-ring {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 3px solid var(--score-color, #6366f1);
+  flex-shrink: 0;
+  background: rgba(255,255,255,0.03);
+}
+
+.jdm-score-num {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--score-color, #6366f1);
+}
+
+.jdm-score-label {
+  font-size: 9px;
+  color: #6b7280;
+  margin-top: 1px;
+}
+
+.jdm-verdict-col {
+  flex: 1;
+}
+
+.jdm-verdict {
+  font-size: 12px;
+  font-weight: 700;
+  color: #d1d5db;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.jdm-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.jdm-badge-yes {
+  background: rgba(34,197,94,0.18);
+  color: #4ade80;
+  border: 1px solid rgba(34,197,94,0.3);
+}
+.jdm-badge-no {
+  background: rgba(239,68,68,0.15);
+  color: #f87171;
+  border: 1px solid rgba(239,68,68,0.25);
+}
+
+.jdm-highlights {
+  font-size: 11.5px;
+  color: #9ca3af;
+  line-height: 1.5;
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 6px;
+  border-left: 2px solid #6366f1;
+}
+
+.jdm-list {
+  list-style: none;
+  margin: 0 0 6px;
+  padding: 0;
+}
+
+.jdm-list li {
+  font-size: 11.5px;
+  padding: 2px 0;
+  line-height: 1.45;
+}
+
+.jdm-strength { color: #86efac; }
+.jdm-gap { color: #fca5a5; }
+
+.jdm-reanalyze {
+  margin-top: 10px;
+  width: 100%;
+  padding: 6px 0;
+  background: rgba(255,255,255,0.06);
+  color: #9ca3af;
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 6px;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.jdm-reanalyze:hover { background: rgba(255,255,255,0.1); color: #d1d5db; }
+
+.jdm-error {
+  color: #f87171;
+  font-size: 12px;
+  padding: 6px 0;
+  line-height: 1.5;
+  margin: 0 0 8px;
+}

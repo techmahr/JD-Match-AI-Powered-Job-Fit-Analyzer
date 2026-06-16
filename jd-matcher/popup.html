@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JD Match</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <span class="app-logo">⚡</span>
+        <span class="app-name">JD Match</span>
+      </div>
+      <div class="toggle-wrap">
+        <span class="toggle-label" id="toggle-label">Off</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="main-toggle" />
+          <span class="toggle-track">
+            <span class="toggle-thumb"></span>
+          </span>
+        </label>
+      </div>
+    </header>
+
+    <!-- Tab Nav -->
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="dashboard">
+        <span>Dashboard</span>
+      </button>
+      <button class="tab-btn" data-tab="resume">
+        <span>Resume</span>
+      </button>
+      <button class="tab-btn" data-tab="settings">
+        <span>Settings</span>
+      </button>
+    </nav>
+
+    <!-- Tab: Dashboard -->
+    <section class="tab-pane active" id="tab-dashboard">
+
+      <!-- Extension OFF state -->
+      <div class="state-off" id="state-off">
+        <div class="state-icon">💤</div>
+        <p class="state-title">Extension is off</p>
+        <p class="state-sub">Toggle the switch above to activate JD Match on job pages.</p>
+      </div>
+
+      <!-- Extension ON, no analysis yet -->
+      <div class="state-idle" id="state-idle" style="display:none;">
+        <div class="state-icon">🔍</div>
+        <p class="state-title">Ready to analyze</p>
+        <p class="state-sub">Open a job listing and click <strong>Analyze This Job</strong> in the widget — or enable Auto-scan in Settings.</p>
+        <button class="btn-primary" id="btn-analyze-now">Analyze Current Page</button>
+      </div>
+
+      <!-- Analysis result -->
+      <div class="state-result" id="state-result" style="display:none;">
+        <div class="result-top">
+          <div class="score-ring" id="score-ring">
+            <span class="score-num" id="score-num">--</span>
+            <span class="score-sub">/ 100</span>
+          </div>
+          <div class="result-meta">
+            <div class="verdict" id="verdict-text">--</div>
+            <div class="apply-badge" id="apply-badge"></div>
+            <div class="job-info" id="job-info"></div>
+          </div>
+        </div>
+        <p class="highlights" id="highlights-text"></p>
+        <div class="match-section">
+          <p class="match-label match-label-green">✓ Strengths</p>
+          <ul class="match-list" id="strengths-list"></ul>
+        </div>
+        <div class="match-section">
+          <p class="match-label match-label-red">✗ Gaps</p>
+          <ul class="match-list" id="gaps-list"></ul>
+        </div>
+        <button class="btn-secondary" id="btn-reanalyze">↺ Re-analyze</button>
+      </div>
+
+      <!-- Loading state -->
+      <div class="state-loading" id="state-loading" style="display:none;">
+        <div class="spinner"></div>
+        <p class="loading-text">Analyzing job description...</p>
+      </div>
+
+      <!-- Error state -->
+      <div class="state-error" id="state-error" style="display:none;">
+        <div class="state-icon">⚠️</div>
+        <p class="error-msg" id="error-msg">Something went wrong.</p>
+        <button class="btn-secondary" id="btn-retry">Try Again</button>
+      </div>
+
+    </section>
+
+    <!-- Tab: Resume -->
+    <section class="tab-pane" id="tab-resume">
+      <div class="section-header">
+        <h2 class="section-title">Your Resume</h2>
+        <p class="section-sub">Paste your full CV text. This is stored locally on your device only.</p>
+      </div>
+      <textarea
+        id="resume-input"
+        class="big-textarea"
+        placeholder="Paste your resume / CV text here...
+
+Example:
+Mahr K — Senior Program Manager
+12+ years in enterprise digital transformation, AI/GenAI delivery...
+
+Work Experience:
+- COO / CEO, Cedex Technologies (2017–2022)
+- Senior Program Manager, ...
+
+Skills: PMP, Agile, JIRA, GenAI, LangChain, Python..."
+        spellcheck="false"
+      ></textarea>
+      <div class="save-row">
+        <span class="save-status" id="resume-save-status"></span>
+        <button class="btn-primary" id="btn-save-resume">Save Resume</button>
+      </div>
+    </section>
+
+    <!-- Tab: Settings -->
+    <section class="tab-pane" id="tab-settings">
+
+      <!-- API Key -->
+      <div class="setting-block">
+        <label class="setting-label" for="api-key-input">Gemini API Key</label>
+        <p class="setting-sub">
+          Get a free key at
+          <a href="https://aistudio.google.com/app/apikey" target="_blank" class="link">aistudio.google.com</a>
+        </p>
+        <div class="api-key-row">
+          <input
+            type="password"
+            id="api-key-input"
+            class="text-input"
+            placeholder="AIza..."
+            autocomplete="off"
+          />
+          <button class="btn-icon" id="btn-toggle-key" title="Show/hide key">👁</button>
+        </div>
+        <span class="save-status" id="key-save-status"></span>
+        <button class="btn-primary mt-8" id="btn-save-key">Save Key</button>
+      </div>
+
+      <!-- Auto Scan -->
+      <div class="setting-block">
+        <div class="setting-row">
+          <div>
+            <p class="setting-label">Auto-scan Job Pages</p>
+            <p class="setting-sub">Automatically analyze the job description when you open a job listing. No click needed.</p>
+          </div>
+          <label class="toggle-switch sm">
+            <input type="checkbox" id="autoscan-toggle" />
+            <span class="toggle-track">
+              <span class="toggle-thumb"></span>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Custom Prompt -->
+      <div class="setting-block">
+        <label class="setting-label" for="prompt-input">Custom Analysis Instructions</label>
+        <p class="setting-sub">Tell the AI what to focus on. For example: role preferences, deal-breakers, keywords to prioritize.</p>
+        <textarea
+          id="prompt-input"
+          class="small-textarea"
+          placeholder="Example: Focus on Program Manager and Delivery Manager roles. Prioritize BFSI experience and AI/GenAI mentions. Flag if the role is contract or freelance — I want full-time only. Bonus if the company is an MNC."
+          spellcheck="false"
+        ></textarea>
+        <div class="save-row">
+          <span class="save-status" id="prompt-save-status"></span>
+          <button class="btn-primary" id="btn-save-prompt">Save Prompt</button>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
